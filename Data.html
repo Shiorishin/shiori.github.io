@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SDIIHS</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #F8EDF2, #EBCBD9, #FDF7FA);
+            font-family: Georgia, serif;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(120deg, #351B2B, #783F5B, #A96885);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin: 0 0 12px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 7px;
+            color: #F8E5EE;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #F3DFE8;
+            border-bottom: 1px solid #E4C3D2;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            display: block;
+            color: #563448;
+            text-decoration: none;
+            padding: 12px 13px;
+            font-size: 11px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        nav li:first-child > a {
+            background: #C982A0;
+            color: white;
+        }
+
+        nav a:hover {
+            background: #783F5B;
+            color: white;
+        }
+
+        /* DROPDOWN */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #F8EDF2;
+            min-width: 180px;
+            z-index: 10;
+            box-shadow: 0 5px 12px rgba(53, 27, 43, 0.2);
+            border: 1px solid #EBCBD9;
+        }
+
+        .dropdown-content a {
+            color: #563448;
+            padding: 11px 12px;
+            font-size: 12px;
+        }
+
+        .dropdown-content a:hover {
+            background: #C982A0;
+            color: white;
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+/* MAIN CONTAINER */
+        .container {
+            display: flex;
+            min-height: 250px;
+            padding: 20px;
+            gap: 18px;
+        }
+
+        /* SIDEBAR */
+        aside {
+            width: 145px;
+            padding: 12px;
+            background: #F3DFE8;
+            border: 1px solid #E4C3D2;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        aside h3 {
+            color: #783F5B;
+            font-size: 13px;
+            text-align: center;
+            border-bottom: 1px solid #D9AFC2;
+            padding-bottom: 10px;
+        }
+
+        aside a {
+            display: block;
+            color: #563448;
+            text-decoration: none;
+            padding: 11px 7px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        aside a:hover {
+            background: #C982A0;
+            color: white;
+            padding-left: 12px;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            min-width: 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #574653;
+            font-size: 14px;
+            border: 1px solid #EBCBD9;
+            border-radius: 10px;
+        }
+
+        main h2 {
+            color: #783F5B;
+            font-size: 22px;
+            border-bottom: 2px solid #EBCBD9;
+            padding-bottom: 10px;
+        }
+
+        main h3 {
+            color: #783F5B;
+            font-size: 17px;
+            margin-top: 22px;
+        }
+
+        main p {
+            line-height: 1.7;
+        }
+
+        main li {
+            line-height: 1.7;
+            margin-bottom: 7px;
+        }
+
+        main ul {
+            padding-left: 22px;
+        }
+
+        .lesson-box {
+            background: #F8EDF2;
+            border-left: 4px solid #C982A0;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(120deg, #351B2B, #783F5B);
+            color: #F8E5EE;
+            text-align: center;
+            padding: 15px;
+            margin: 10px 8px 0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+
+            nav {
+                overflow-x: auto;
+            }
+
+            nav ul {
+                flex-wrap: nowrap;
+                width: max-content;
+            }
+
+            nav a {
+                padding: 11px 9px;
+                font-size: 10px;
+            }
+
+            .container {
+                flex-direction: row;
+                gap: 10px;
+                padding: 10px;
+            }
+
+            aside {
+                width: 105px;
+                padding: 8px;
+            }
+
+            aside a {
+                font-size: 11px;
+            }
+
+            aside h3 {
+                font-size: 11px;
+            }
+
+            main {
+                padding: 12px;
+            }
+
+            main h2 {
+                font-size: 18px;
+            }
+
+            main h3 {
+                font-size: 15px;
+            }
+
+            main p,
+            main li {
+                font-size: 13px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            header p {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>SDIIHS</h1>
+        <p>Santa Domingo Integrated High School</p>
+        <p>Brgy. Santa Domingo, Santa Rosa City, Laguna</p>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <ul>
+
+            <li>
+                <a href="#" onclick="loadContent('home')">Home</a>
+            </li>
+
+            <li>
+                <a href="#" onclick="loadContent('guide')">Guide</a>
+            </li>
+
+            <li>
+                <a href="#" onclick="loadContent('content')">Content</a>
+            </li>
+
+            <li>
+                <a href="#" onclick="loadContent('information')">Information</a>
+            </li>
+
+            <li class="dropdown">
+                <a href="#" onclick="loadContent('activities')">Activities</a>
+
+                <div class="dropdown-content">
+                    <a href="Ict1stActivityElieshajoyreyes10-Kanlaon.html">Activity 1</a>
+                    <a href="workingwithattributes.html">Activity 2</a>
+                    <a href="Elieshajoyreyes3rdactivity.html">Activity 3</a>
+                    <a href="Elieshajoyreyes2ndactivity.html">Activity 4</a>
+                    <a href="eli.html">Activity 5</a>
+                    <a href="eli.html">Activity 6</a>
+                    <a href="list.html">Activity 7</a>
+                    <a href="table.html">Activity 8</a>
+                    <a href="animation.html">Activity 9</a>
+                    <a href="alignment.html">Activity 10</a>
+                    <a href="#">Activity 11</a>
+                    <a href="#">Activity 12</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="#" onclick="loadContent('assessments')">Assessments</a>
+
+                <div class="dropdown-content">
+                    <a href="#" onclick="loadContent('assessment1')">Assessment 1</a>
+                    <a href="#" onclick="loadContent('assessment2')">Assessment 2</a>
+                    <a href="#" onclick="loadContent('assessment3')">Assessment 3</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="#" onclick="loadContent('enrichment')">Enrichment Activities</a>
+
+                <div class="dropdown-content">
+                    <a href="#" onclick="loadContent('enrichment1')">Task 1</a>
+                    <a href="#" onclick="loadContent('enrichment2')">Task 2</a>
+                    <a href="#" onclick="loadContent('enrichment3')">Task 3</a>
+                </div>
+            </li>
+
+            <li>
+                <a href="#" onclick="loadContent('about')">About</a>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <aside>
+            <h3>LEARNING MENU</h3>
+
+            <a onclick="loadContent('performance')">
+                Performance Standards
+            </a>
+
+            <a onclick="loadContent('standards')">
+                Content Standards
+            </a>
+
+            <a onclick="loadContent('competencies')">
+                Learning Competencies
+            </a>
+
+            <a onclick="loadContent('references')">
+                References
+            </a>
+        </aside>
+
+        <main id="content">
+
+            <h2>Welcome SDIIHS!</h2>
+
+            <p>
+                Welcome to our Computer Systems, Software,
+                and Computer Assembly learning website!
+            </p>
+
+            <p>
+                Explore the different lessons, learning materials,
+                activities, and assessments available.
+            </p>
+
+            <div class="lesson-box">
+                <strong>Lesson:</strong>
+                Computer Systems, Software, and Computer Assembly
+            </div>
+
+            <p>"10 - Pabz"</p>
+
+        </main>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; Elisha</p>
+    </footer>
+<!-- JAVASCRIPT -->
+    <script>
+
+        function loadContent(page) {
+
+            let content = document.getElementById("content");
+
+            /* HOME */
+            if (page === "home") {
+
+                content.innerHTML = `
+                    <h2>Welcome SDIIHS!</h2>
+                    <p>Welcome to our Computer Systems, Software,
+                    and Computer Assembly learning website!</p>
+                    <p>This website provides information about
+                    computer components, software, and computer assembly.</p>
+                `;
+
+            }
+
+            /* GUIDE */
+            else if (page === "guide") {
+
+                content.innerHTML = `
+                    <h2>Website Guide</h2>
+                    <p>Welcome to the SDIIHS learning website.</p>
+
+                    <h3>How to Use This Website</h3>
+
+                    <ul>
+                        <li><strong>Home:</strong> Returns to the welcome page.</li>
+                        <li><strong>Guide:</strong> Provides website instructions.</li>
+                        <li><strong>Content:</strong> Displays the main lesson.</li>
+                        <li><strong>Information:</strong> Provides additional explanations.</li>
+                        <li><strong>Activities:</strong> Contains learning activities.</li>
+                        <li><strong>Assessments:</strong> Provides review questions.</li>
+                        <li><strong>Enrichment Activities:</strong> Contains additional tasks.</li>
+                        <li><strong>About:</strong> Provides website information.</li>
+                    </ul>
+                `;
+
+            }
+
+            /* CONTENT */
+            else if (page === "content") {
+
+                content.innerHTML = `
+                    <h2>Computer Systems, Software, and Computer Assembly</h2>
+
+                    <h3>1. Computer Components</h3>
+
+                    <p>Computer components are the physical parts
+                    of a computer that help it function properly.</p>
+
+                    <ul>
+                        <li><strong>Storage Devices:</strong>
+                        Used to store digital information and files.</li>
+
+                        <li><strong>RAM:</strong>
+                        Temporarily stores data that the computer is using.</li>
+
+                        <li><strong>CPU:</strong>
+                        Processes instructions and performs calculations.</li>
+
+                        <li><strong>Fan:</strong>
+                        Helps maintain proper airflow inside the computer.</li>
+
+                        <li><strong>Heatsink:</strong>
+                        Helps remove heat from computer components.</li>
+
+                        <li><strong>Cables:</strong>
+                        Connect computer components and provide power
+                        or data transmission.</li>
+                    </ul>
+
+                    <h3>2. Software</h3>
+
+                    <p>Software refers to the programs and instructions
+                    that allow a computer to perform different tasks.</p>
+
+                    <h3>A. System Software</h3>
+
+                    <p>System software manages computer hardware and
+                    provides the basic environment for other programs.</p>
+
+                    <ul>
+                        <li><strong>Operating System:</strong>
+                        Manages computer resources and allows users
+                        to interact with the computer.</li>
+
+                        <li><strong>Device Drivers:</strong>
+                        Allow the operating system to communicate
+                        with hardware devices.</li>
+
+                        <li><strong>Firmware:</strong>
+                        Provides basic instructions that control
+                        specific hardware components.</li>
+
+                        <li><strong>Utility Software:</strong>
+                        Helps maintain, protect, and improve
+                        computer performance.</li>
+                    </ul>
+
+                    <h3>B. Application Software</h3>
+
+                    <p>Application software consists of programs
+                    designed to help users perform specific tasks.</p>
+
+                    <ul>
+                        <li><strong>Productivity Software:</strong>
+                        Helps users create documents, presentations,
+                        and spreadsheets.</li>
+
+                        <li><strong>Database Software:</strong>
+                        Used to organize, store, and manage information.</li>
+
+                        <li><strong>Multimedia Software:</strong>
+                        Used to create, edit, and play audio and video.</li>
+
+                        <li><strong>Web Browsers:</strong>
+                        Applications used to access websites on the internet.</li>
+                    </ul>
+
+                    <h3>3. Computer Assembly</h3>
+
+                    <p>Computer assembly is the process of putting
+                    together different computer components to build
+                    a functioning computer system.</p>
+
+                    <p>It involves understanding the procedures for
+                    setting up a computer system and following proper
+                    safety precautions during assembly.</p>
+
+                    <div class="lesson-box">
+                        <strong>Safety Reminder:</strong>
+                        Follow your teacher's instructions and observe
+                        proper safety precautions when working with
+                        computer components.
+                    </div>
+                `;
+
+            }
+
+            /* INFORMATION */
+            else if (page === "information") {
+
+                content.innerHTML = `
+                    <h2>Lesson Information</h2>
+
+                    <h3>Understanding Computer Systems</h3>
+
+                    <p>A computer system uses hardware and software
+                    to process information and perform tasks.</p>
+
+                    <p>Hardware refers to the physical components,
+                    while software refers to the programs and
+                    instructions used by the computer.</p>
+
+                    <h3>Understanding Software</h3>
+
+                    <p>System software manages the computer's
+                    operations, while application software helps
+                    users complete specific tasks.</p>
+
+                    <h3>Understanding Computer Assembly</h3>
+
+                    <p>Computer assembly involves understanding
+                    different computer components and the procedures
+                    for putting together a functioning computer system.</p>
+                `;
+
+            }
+
+            /* ACTIVITIES */
+            else if (page === "activities") {
+
+                content.innerHTML = `
+                    <h2>Learning Activities</h2>
+
+                    <p>This section contains learning activities
+                    designed to help students understand the lesson.</p>
+
+                    <ul>
+                        <li>Activity 1 - Introduction</li>
+                        <li>Activity 2 - Working with Attributes</li>
+                        <li>Activity 3 - HTML Activity</li>
+                        <li>Activity 4 - HTML Activity</li>
+                        <li>Activity 5 - HTML Activity</li>
+                        <li>Activity 6 - HTML Activity</li>
+                        <li>Activity 7 - Lists</li>
+                        <li>Activity 8 - Tables</li>
+                        <li>Activity 9 - Animation</li>
+                        <li>Activity 10 - Alignment</li>
+                        <li>Activity 11 - Coming Soon</li>
+                        <li>Activity 12 - Coming Soon</li>
+                    </ul>
+                `;
+
+            }
+
+            /* ASSESSMENTS */
+            else if (page === "assessments") {
+
+                content.innerHTML = `
+                    <h2>Assessments</h2>
+
+                    <p>Assessments help students review their
+                    knowledge and understanding of the lesson.</p>
+
+                    <ul>
+                        <li>Computer Components</li>
+                        <li>System Software</li>
+                        <li>Application Software</li>
+                        <li>Computer Assembly</li>
+                        <li>Safety Precautions</li>
+                    </ul>
+                `;
+
+            }
+
+            else if (page === "assessment1") {
+
+                content.innerHTML = `
+                    <h2>Assessment 1: Computer Components</h2>
+
+                    <ol>
+                        <li>What is the purpose of RAM?</li>
+                        <li>What component processes instructions?</li>
+                        <li>What is the function of a heatsink?</li>
+                        <li>What are storage devices used for?</li>
+                        <li>What is the purpose of computer cables?</li>
+                    </ol>
+                `;
+
+            }
+
+            else if (page === "assessment2") {
+
+                content.innerHTML = `
+                    <h2>Assessment 2: Software</h2>
+
+                    <ol>
+                        <li>What is software?</li>
+                        <li>What is system software?</li>
+                        <li>What is application software?</li>
+                        <li>Give two examples of system software.</li>
+                        <li>Give two examples of application software.</li>
+                    </ol>
+                `;
+
+            }
+
+            else if (page === "assessment3") {
+
+                content.innerHTML = `
+                    <h2>Assessment 3: Computer Assembly</h2>
+
+                    <ol>
+                        <li>What is computer assembly?</li>
+                        <li>Why are safety precautions important?</li>
+                        <li>Why should proper assembly procedures be followed?</li>
+                        <li>Why should power be disconnected before
+                        working inside a computer?</li>
+                    </ol>
+                `;
+
+            }
+
+            /* ENRICHMENT ACTIVITIES */
+            else if (page === "enrichment") {
+
+                content.innerHTML = `
+                    <h2>Enrichment Activities</h2>
+
+                    <p>Enrichment activities provide additional
+                    opportunities to practice what you have learned.</p>
+
+                    <ul>
+                        <li>Task 1 - Identify Computer Components</li>
+                        <li>Task 2 - Classify Computer Software</li>
+                        <li>Task 3 - Understand Computer Assembly</li>
+                    </ul>
+                `;
+
+            }
+
+            else if (page === "enrichment1") {
+
+                content.innerHTML = `
+                    <h2>Task 1: Identify Computer Components</h2>
+
+                    <p>Identify the following computer components
+                    and explain their functions.</p>
+
+                    <ul>
+                        <li>CPU</li>
+                        <li>RAM</li>
+                        <li>Storage Devices</li>
+                        <li>Fan</li>
+                        <li>Heatsink</li>
+                        <li>Cables</li>
+                    </ul>
+                `;
+
+            }
+
+            else if (page === "enrichment2") {
+
+                content.innerHTML = `
+                    <h2>Task 2: Classify Computer Software</h2>
+
+                    <p>Create a table that separates system software
+                    from application software.</p>
+
+                    <p>Include at least two examples for each
+                    category and explain their functions.</p>
+                `;
+
+            }
+
+            else if (page === "enrichment3") {
+
+                content.innerHTML = `
+                    <h2>Task 3: Computer Assembly</h2>
+
+                    <p>Create a short report explaining the importance
+                    of computer assembly procedures and safety precautions.</p>
+                `;
+
+            }
+
+            /* ABOUT */
+            else if (page === "about") {
+
+                content.innerHTML = `
+                    <h2>About This Website</h2>
+
+                    <p>Welcome to the SDIIHS learning website!</p>
+
+                    <p>This website was created to organize educational
+                    information, learning materials, activities,
+                    and assessments.</p>
+
+                    <h3>Learning Topic</h3>
+
+                    <p>Computer Systems, Software, and Computer Assembly.</p>
+
+                    <h3>Created By</h3>
+
+                    <p>Shin - 10 Pabz</p>
+              
+                    <p> Aldrich, Marciane. Members</p>
+                `;
+
+            }
+
+            /* PERFORMANCE STANDARDS */
+            else if (page === "performance") {
+
+                content.innerHTML = `
+                    <h2>Performance Standards</h2>
+
+                    <p>The learners perform the procedures in
+                    assembling a computer while observing
+                    proper safety precautions.</p>
+                `;
+
+            }
+
+            /* CONTENT STANDARDS */
+            else if (page === "standards") {
+
+                content.innerHTML = `
+                    <h2>Content Standards</h2>
+
+                    <h3>Software</h3>
+
+                    <p>Demonstrate an understanding of the types
+                    and functions of computer software.</p>
+
+                    <h3>Computer Assembly</h3>
+
+                    <p>Demonstrate an understanding of the procedures
+                    in setting up a computer system.</p>
+                `;
+
+            }
+
+            /* LEARNING COMPETENCIES */
+            else if (page === "competencies") {
+
+                content.innerHTML = `
+                    <h2>Learning Competencies</h2>
+
+                    <p>Based on the learning competencies provided
+                    in the MATATAG Curriculum:</p>
+
+                    <ol>
+                        <li>Discuss system software, its types,
+                        and functions.</li>
+
+                        <li>Discuss application software, its types,
+                        and functions.</li>
+
+                        <li>Perform computer assembly with
+                        safety precautions.</li>
+                    </ol>
+                `;
+
+            }
+
+            /* REFERENCES */
+            else if (page === "references") {
+
+                content.innerHTML = `
+                    <h2>References</h2>
+
+                    <p>Department of Education (DepEd).</p>
+
+                    <div class="lesson-box">
+                        <strong>Reference:</strong>
+
+                        <p>MATATAG Curriculum: EPP/TLE
+                        (Grades 4-10).</p>
+
+                        <p>August 2023.</p>
+
+                        <p>Page 101.</p>
+                    </div>
+                `;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
